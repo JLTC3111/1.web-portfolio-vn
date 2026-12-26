@@ -4,43 +4,16 @@ body {
     flex-direction: column;
 }
 
-header,
-main,
+header {
+    padding-top: 40px;
+}
 
-footer {
+main {
     max-width: 800px;
     width: 100%;
     margin: 0 auto;
     padding: 1.25rem;
 }
-
-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-}
-
-nav {
-    position: relative;
-    right: -220px;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-nav i {
-    font-size: 1.3rem;
-}
-
-nav a i.fa-github {
-color: black; 
-}
-
-nav a i.fa-linkedin {
-color: #0077B5;
-}
-
 
 main,
 section {
@@ -56,13 +29,26 @@ section {
     gap: 1rem;
 }
 
-.intro-header 
-p {padding-top: 1.5rem;
+/* Lora sits in a shorter line than the old font; this keeps the buttons the same height */
+button {
+    line-height: 1.6;
+}
+
+/* fanta.css removes the outline from inputs; keyboard users need one on everything */
+:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--color-link);
+    outline-offset: 3px;
+}
+
+.intro-header p {
+    padding-top: 1.5rem;
     padding-bottom: 1.5rem;
     margin-top: -10px;
     margin-bottom: -8px;
-    }
+}
 
+/* Pulled up over the banner. The banner icons have a fixed height, so this fits every screen */
 h1 {
     margin-top: -190px;
     font-family: 'Press Start 2P', cursive;
@@ -70,32 +56,32 @@ h1 {
 }
 
 .intro-header .fa-meetup {
+    margin-left: -0.5%;
     font-size: clamp(2.25rem, 2.5vw, 3.5rem);
-    color: var(--color-accent);
+    color: inherit;
+    text-decoration: none;
     animation: float 4s ease-in-out infinite;
+    transition: transform 0.3s ease-in-out;
 }
 
 .intro-header .fa-meetup:hover {
     color: var(--color-link);
     transform: scale(1.1);
-    transition: transform 0.3s ease-in-out;
-    cursor: pointer;
 }
 
-h5 {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: clamp(0.75rem, 4vw, 1.25rem);
+@keyframes float {
+    50% { translate: 0 -6px; }
 }
 
 .contact-sidebar {
     position: fixed;
-    right: 1.75%; 
-    top: 67%; 
-    transform: translateY(-70%); 
+    right: 1.75%;
+    top: 67%;
+    transform: translateY(-70%);
     display: flex;
-    flex-direction: column; 
-    gap: 12.5px; 
-    z-index: 14; 
+    flex-direction: column;
+    gap: 12.5px;
+    z-index: 14;
     background: rgba(255, 255, 255, 0.15);
     border-radius: 12px;
     padding: 0;
@@ -104,93 +90,57 @@ h5 {
     animation: fadeIn 4.5s ease-in-out;
 }
 
-.contact-sidebar .music-bars {
-  pointer-events: auto;
-  cursor: pointer;
+@keyframes fadeIn {
+    from { opacity: 0; }
 }
 
 .contact-sidebar .contact-item {
     display: flex;
     justify-content: center;
     align-items: center;
-    width:50px !important;
-    height:50px !important;
-    background-color: transparent; 
-    transition: all 0.3s ease-in-out;
-     will-change: transform;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background-color: transparent;
+}
+
+.contact-sidebar .contact-item:hover {
+    transform: none;
 }
 
 .contact-sidebar .contact-item svg {
-    width: 45%; 
+    width: 45%;
     height: 45%;
     transition: transform 0.3s ease-in-out;
-    will-change: transform;
 }
 
 .contact-item:hover svg {
-  transform: rotate(-360deg) scale(1.25);
-  
+    transform: rotate(-360deg) scale(1.25);
 }
 
 .icon-bar {
-  width: 15px;           
-  height: 1px;          
-  background-color:rgba(0, 0, 0, 0.25);
-  margin: -7.5px auto;    
-  border-left: .5px dotted black; 
-  border-right: .5px dotted black;
-}
-
-.tooltip {
-  position: relative;
-  display: inline-block;
-}
-
-.tooltip .tooltiptext {
-  visibility: hidden;
-  width: 100px;
-  background-color: transparent;
-  color: #000000;
-  text-align: center;
-  border-radius: 6px;
-  padding: 2.5px 3px;
-  position: absolute;
-  z-index: 1;
-  bottom: 5%; 
-  left: 0%;
-  margin-left: -80px;
-  opacity: 0;
-  transition: opacity 0.3s;
-  font-size: 12px;
-}
-
-.tooltip:hover .tooltiptext {
-  visibility: visible;
-  opacity: 1;
-}
-
-/* Initial (hidden) state */
-.project-card {
-  filter: blur(8px);
-  opacity: 0;
-  transition: all 0.75s ease-in-out;
-}
-
-/* When AOS activates */
-.project-card.aos-animate {
-  filter: blur(0);
-  opacity: 1;
-  transition: all 0.75s ease-in-out;
+    width: 15px;
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.25);
+    margin: -7.5px auto;
+    border-left: .5px dotted black;
+    border-right: .5px dotted black;
 }
 
 .skill-section {
     margin-top: clamp(.25rem, 2.5vw, 1.25rem);
 }
 
-.intro-description {
+.intro-header .intro-description {
     width: 100%;
-    max-width: 1200px !important;
-    margin-top: 15%;
+    margin: 15% 0 -5%;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: clamp(0.75rem, 4vw, 1.25rem);
+    font-weight: bold;
+    line-height: 1.5rem;
 }
 
 .links-container {
@@ -207,22 +157,22 @@ h5 {
 }
 
 .color-div {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  margin-bottom: 20px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 20px;
 }
 
-.color-div.hidden {
-  display: none;
+.color-div label {
+    font-family: "Grenze", serif;
+    font-size: 1.125rem;
+    font-weight: bold;
+    line-height: 1.75rem;
 }
 
+.color-div.hidden,
 .color-div .hidden-text {
-  display: none;
-}
-
-.color-div .reset-btn {
-  display: none;
+    display: none;
 }
 
 .cards-grid {
@@ -232,35 +182,54 @@ h5 {
 }
 
 .project-card {
-  display: flex;
-  gap: 2rem;
-  align-items: flex-start;
-  padding: 1.5rem;
-  border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  flex-wrap: wrap; /* fallback for small screens */
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap; /* fallback for small screens */
+    transition: scale 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 }
 
+/* "scale", because AOS already uses "transform" on the cards */
 .project-card:hover {
-  transform: scale(1.05);
-  transition: transform 0.3s ease-in-out;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    scale: 1.015;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Hidden until scrolled into view. script.js adds data-aos only when AOS has loaded */
+.cards-grid .project-card[data-aos] {
+    overflow-anchor: none; /* otherwise Safari scrolls the page to follow a card as it slides in */
+    filter: blur(8px);
+    transition: opacity 0.75s ease-in-out, transform 0.75s ease-in-out, filter 0.75s ease-in-out,
+        scale 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.cards-grid .project-card.aos-animate {
+    filter: none;
 }
 
 .project-card > div:first-child {
-  flex: 1 1 300px;
+    flex: 1 1 300px;
 }
 
 .video-project {
-  flex: 1 1 100px;
-  max-width: 180px;
+    flex: 1 1 100px;
+    position: relative;
+    width: 50vw;
+    max-width: 300px;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 .video-proj {
-  width: 100%;
-  height: 100%;
-  border-radius: 12px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .project-links {
@@ -268,6 +237,11 @@ h5 {
     align-items: center;
     gap: 1rem;
     padding-top: 0.5rem;
+}
+
+.demo-note {
+    padding-top: 0.5rem;
+    font-size: 0.875rem;
 }
 
 .tech-list {
@@ -283,193 +257,229 @@ h5 {
     border-radius: var(--border-radius-small);
 }
 
+/* Slightly darker than --color-link, which is hard to read on the light blue */
 .tech-list p {
     font-size: 0.8rem;
-}
-
-.memory-game-container h4 {
-text-align: center;
-display: block;
-margin: 0 auto;
-width: fit-content;
-}
-
-.memory-game-container button {
-display: block;
-margin: 20px auto; 
-padding: 10px 20px;
-font-size: 16px;
-cursor: pointer;
+    color: #1d4ed8;
 }
 
 .intro-container {
-display: flex;
-align-items: center; 
-position: relative
+    display: flex;
+    align-items: center;
+    position: relative;
 }
 
 .video-banner {
-position: absolute;
-pointer-events: none;
-top: 0;
-left: 50%; 
-transform: translateX(-46%);
-width: 100%; 
-height: 100%;
-max-height: 280px;
-overflow: hidden;
-z-index: -1;
+    position: absolute;
+    pointer-events: none;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    max-height: 280px;
+    overflow: hidden;
+    z-index: -1;
 }
 
 .video-bg {
-position: absolute;
-top: 40%;
-left: 40%;
-transform: translate(-50%, -50%);
-width: 100vw;  
-height: auto;   
-min-height: 100%;
-object-fit: cover;
-}
-
-.video-project {
-position: relative;
-width: 50vw; 
-max-width: 300px; 
-aspect-ratio: 4 / 4; 
-border-radius: 10px; 
-overflow: hidden; 
-box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2); 
-}
-  
-.video-project video {
-width: 100%;
-height: 100%;
-object-fit: cover; 
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    object-fit: cover;
+    border-radius: 0;
 }
 
 .grid-container {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr); 
-  gap: 15px;
-  max-width: 90px;
-  margin: 10.5vh 10vw 0 auto;
-  margin-left: auto;
-  padding: 20px;
-  z-index: 9;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 90px;
+    margin: 94px 10vw 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 9;
 }
 
 .box {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 10px;
-  font-size: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 10px;
+    font-size: 28px;
 }
 
 .box a {
-  text-decoration: none;
-  color: inherit;
-  transition: transform 0.3s;
-} 
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s;
+}
 
 .box:hover a {
     transform: scale(1.5);
 }
 
-.box a[href*="linkedin"] {
-color: #0077b5; 
-}
-
-.flag-link {
-  display: inline-block;
-  padding: 10px; 
-  cursor: pointer;
+.youtube-icon {
+    transform: translateY(2px);
 }
 
 .flag-icon {
-  font-size: 20px;
-  display: inline-block;
-  pointer-events: none; 
+    font-size: 20px;
+    display: inline-block;
+    pointer-events: none;
 }
 
-.project-card {
-        flex-direction: row;
-      }
+/* Memory game */
+.memory-game-container {
+    align-items: center;
+    gap: 0;
+}
 
-.project-card .img-div {
-        max-width: 35%;
-      }
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 50px);
+    gap: 5px;
+    margin: 10px 0;
+}
 
-.project-card:hover {
-        transform: scale(1.015);
-        transition: transform 0.3s ease-in-out;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-      }
+.memory-card,
+.memory-card:hover {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: 1px solid var(--color-link-transparent);
+    border-radius: 5px;
+    box-shadow: none;
+    background: #ddd;
+    font-size: 20px;
+    transform: none;
+    transition: transform 1s;
+}
 
+/* A full turn, so the picture does not end up mirrored */
+.memory-card.flipped {
+    background: white;
+    transform: rotateY(360deg);
+}
+
+.memory-reset {
+    margin: 20px 0;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+/* Calendar */
+.calendar {
+    overflow: visible; /* the outline is slightly wider than the drawing */
+}
+
+#calendar-modal {
+    margin: auto;
+    max-width: 95vw;
+    max-height: 90vh;
+    border: 0;
+    border-radius: 20px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+}
+
+#calendar-modal::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#calendar-modal-content {
+    position: relative;
+    padding: 32px 32px 24px;
+}
+
+#calendar-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+#calendar-modal svg {
+    display: block;
+    width: min(340px, 95vw - 64px);
+    height: auto;
+}
+
+@media (min-width: 768px) {
+    .intro-header .intro-description {
+        line-height: 1.75rem;
+    }
+
+    .color-div label {
+        font-size: 1.25rem;
+    }
+}
+
+/* The contact sidebar floats over the right edge here, so keep the text clear of it */
+@media (max-width: 900px) {
+    .intro-header .intro-description {
+        padding-right: 50px;
+    }
+}
 
 @media (max-width: 768px) {
-
     .video-project {
-            position: relative;
-            width: 50vw; 
-            max-width: 250px; 
-            aspect-ratio: 4 / 3; 
-            float: right; 
-            margin-left: 20px; 
-            margin-bottom: 20px;
-            border-radius: 10px; 
-            overflow: hidden; 
-            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2); 
-          }
+        max-width: 250px;
+        aspect-ratio: 4 / 3;
+        margin-left: 20px;
+        margin-bottom: 20px;
+    }
+
     .video-banner {
         max-height: 250px;
-          }
+    }
 
-    .intro-description {
+    .intro-header .intro-description {
         margin-top: 2.75rem;
-      }    
+        padding-right: 30px;
+    }
 
-      .contact-sidebar {
-        top:65%;
-        right:1%;
-      }
-    
-      .contact-sidebar .contact-item {
-        width:38px;
-        height:38px;
-      }
-    
-      .contact-sidebar .contact-item svg{
-        width:35%;
-        height:35%;
-      }
-      table td,
-      table th {
-          font-size: clamp(0.75rem, 4vw, 0.95rem);
-        }
-      .table-wrapper {
-            overflow-x: auto;
-            max-width: 100%;
-      }
+    .contact-sidebar {
+        top: 65%;
+        right: 1%;
+    }
+
+    .contact-sidebar .contact-item {
+        width: 38px;
+        height: 38px;
+    }
+
+    .skill-section {
+        padding-right: 30px;
+    }
+
+    table td,
+    table th {
+        font-size: clamp(0.75rem, 4vw, 0.95rem);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .video-bg {
-    display: none;
-  }
+    *,
+    *::before,
+    *::after,
+    ::backdrop {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 
-  .video-proj {
-    display: none;
-  }
-
-  .video-project {
-    background: #e8eef5;
-  }
-
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+    /* The icon does not move with the music here, so show that it is playing with color */
+    .music-bars[aria-pressed="true"] svg {
+        fill: var(--color-link);
+    }
 }
