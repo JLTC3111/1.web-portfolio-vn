@@ -128,59 +128,32 @@ function initMemoryGame() {
     createMemoryGame();
 }
 
-// Background music: the icon moves with the bass while the track plays
-function initAudioVisualizer(audioSrc = 'public/enoa.mp3') {
-    const button = document.querySelector('.music-bars');
-    const icon = document.getElementById('visualizer');
-    if (!button || !icon) return;
+// Background music. The bars in the button move while it plays; that animation is in styles.css
+function initMusic(audioSrc = 'public/enoa.mp3') {
+    const button = document.querySelector('.contact-sidebar__music');
+    if (!button) return;
 
     const audio = new Audio();
     audio.preload = 'none'; // nothing is downloaded until the first click
     audio.src = audioSrc;
-    let ctx = null;
-    let analyser = null;
-    let freqData = null;
-    let frame = 0;
-
-    // Browsers only allow this after a click
-    function ensureAudioGraph() {
-        if (ctx) return;
-        ctx = new (window.AudioContext || window.webkitAudioContext)();
-        analyser = ctx.createAnalyser();
-        analyser.fftSize = 256;
-        analyser.smoothingTimeConstant = 0.8;
-        freqData = new Uint8Array(analyser.frequencyBinCount);
-        ctx.createMediaElementSource(audio).connect(analyser);
-        analyser.connect(ctx.destination);
-    }
-
-    function moveIcon() {
-        analyser.getByteFrequencyData(freqData);
-        icon.style.scale = `1 ${Math.max(0.5, freqData[0] / 256)}`;
-        frame = requestAnimationFrame(moveIcon);
-    }
 
     function toggleAudio() {
         if (!audio.paused) {
             audio.pause();
             return;
         }
-        ensureAudioGraph();
-        ctx.resume();
         if (audio.error) audio.load(); // try again after a failed download
         audio.play().catch(() => audio.pause());
     }
 
+    function showState() {
+        button.setAttribute('aria-pressed', !audio.paused);
+        button.dataset.animating = !audio.paused;
+    }
+
     button.addEventListener('click', toggleAudio);
-    audio.addEventListener('play', () => {
-        button.setAttribute('aria-pressed', 'true');
-        if (!prefersReducedMotion) moveIcon();
-    });
-    audio.addEventListener('pause', () => {
-        button.setAttribute('aria-pressed', 'false');
-        cancelAnimationFrame(frame);
-        icon.style.scale = '';
-    });
+    audio.addEventListener('play', showState);
+    audio.addEventListener('pause', showState);
 }
 
 // Play project demos only when visible; pause when off-screen
@@ -257,6 +230,6 @@ function initCalendar() {
 initAOS();
 initColorGame();
 initMemoryGame();
-initAudioVisualizer();
+initMusic();
 initLazyProjectVideos();
 initCalendar();

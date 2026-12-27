@@ -2,7 +2,7 @@
   "private": true,
   "scripts": {
     "dev": "vite",
-    "build": "rm -rf dist && mkdir dist && cp -R index.html script.js styles.css fanta.css favicon.png public vendor dist/",
+    "build": "rm -rf dist && mkdir dist && cp -R index.html theme.js script.js styles.css fanta.css favicon.png public vendor dist/",
     "preview": "vite preview"
   },
   "devDependencies": {

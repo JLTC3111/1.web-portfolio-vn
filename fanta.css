@@ -63,54 +63,21 @@
         --text-selection: '';
     }
     
-    /* @media (prefers-color-scheme: dark) {
-        :root {
-            --background-primary: #05070f;
-            --background-secondary: #0e101e;
-            --background-tertiary: #121424;
-            --background-accent: '';
-            --background-compliment: '';
-            --background-gradient: '';
-            --background-muted: #1a1e32;
+    /* Dark version. theme.js puts data-theme on the page */
+    :root[data-theme="dark"] {
+        --background-primary: #05070f;
+        --background-secondary: #0e101e;
+        --background-tertiary: #121424;
+        --background-muted: #1a1e32;
     
-            --color-primary: white;
-            --color-secondary: '';
-            --color-tertiary: '';
-            --color-accent: '';
-            --color-compliment: '';
-            --color-gradient: '';
-            --color-muted: ;
-            --color-link: #60a5fa;
-            --color-link-transparent: rgba(37, 99, 235, 0.1);
+        --color-primary: white;
+        --color-link: #60a5fa;
+        --color-link-transparent: rgba(96, 165, 250, 0.15);
     
-            --color-success: '';
-            --color-warning: '';
-            --color-error: '';
-            --color-info: '';
-            --color-highlight: #fef9c3;
-    
-            --gradient-start: #9580ff;
-            --gradient-end: #80ffea;
-    
-            --border-primary: #29325b;
-            --border-secondary: #323c71;
-            --border-highlight: #4649af;
-            --border-tertiary: '';
-    
-            --shadow-dark: '';
-            --shadow-light: '';
-            --shadow-text: '';
-    
-            --padding-small: 1rem;
-            --padding-large: 2rem;
-    
-            --border-radius-small: 0.5rem;
-            --border-radius-large: 0.75rem;
-            --highlight-border-radius: 0.5rem;
-    
-            --text-selection: '';
-        }
-    } */
+        --border-primary: #29325b;
+        --border-secondary: #323c71;
+        --border-highlight: #4649af;
+    }
     
     * {
         margin: 0;

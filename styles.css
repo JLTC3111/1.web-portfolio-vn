@@ -1,3 +1,39 @@
+/* Colors that fanta.css has no variable for. The dark version only swaps the values */
+:root {
+    color-scheme: light;
+    --icon-ink: black;
+    --icon-paper: white;
+    --icon-divider: rgba(0, 0, 0, 0.25);
+    --sidebar-background: rgba(255, 255, 255, 0.15);
+    --dialog-background: white;
+    --chip-text: #1d4ed8; /* darker than --color-link, which is hard to read on the light blue */
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.35);
+    --memory-card-back: #ddd;
+    --banner-height: 280px;
+    --banner-shade: none;
+    --banner-fade: none;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --icon-ink: white;
+    --icon-paper: var(--background-muted);
+    --icon-divider: rgba(255, 255, 255, 0.32);
+    --sidebar-background: var(--background-muted);
+    --dialog-background: var(--background-muted);
+    --chip-text: #93c5fd;
+    --card-shadow: 0 0 0 1px var(--border-primary);
+    --card-shadow-hover: 0 0 0 1px var(--border-highlight);
+    --memory-card-back: var(--border-secondary);
+    /* White clouds end unnoticed on a white page, but look cut off on a dark one. So they reach
+       further down here and fade out slowly, before 90%, which is where the video ends on phones */
+    --banner-height: 420px;
+    --banner-shade: rgba(5, 7, 15, 0.6);
+    --banner-fade: linear-gradient(black 28%, rgba(0, 0, 0, 0.94) 38%, rgba(0, 0, 0, 0.78) 48%, rgba(0, 0, 0, 0.55) 58%,
+        rgba(0, 0, 0, 0.32) 68%, rgba(0, 0, 0, 0.13) 78%, rgba(0, 0, 0, 0.03) 85%, transparent 90%);
+}
+
 body {
     min-height: 100vh;
     display: flex;
@@ -82,7 +118,7 @@ h1 {
     flex-direction: column;
     gap: 12.5px;
     z-index: 14;
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--sidebar-background);
     border-radius: 12px;
     padding: 0;
     width: fit-content;
@@ -123,10 +159,105 @@ h1 {
 .icon-bar {
     width: 15px;
     height: 1px;
-    background-color: rgba(0, 0, 0, 0.25);
+    background-color: var(--icon-divider);
     margin: -7.5px auto;
-    border-left: .5px dotted black;
-    border-right: .5px dotted black;
+    border-left: .5px dotted var(--icon-ink);
+    border-right: .5px dotted var(--icon-ink);
+}
+
+/* Black and white icons, turned around in the dark version */
+.call-icon path,
+.calendar path {
+    fill: var(--icon-paper);
+    stroke: var(--icon-ink);
+}
+
+.calendar rect,
+.zalo-icon .paper {
+    fill: var(--icon-paper);
+}
+
+.calendar text,
+.zalo-icon svg,
+.theme-toggle svg {
+    fill: var(--icon-ink);
+}
+
+/* The icon shows the version you are in: sun for light, moon for dark */
+.theme-toggle .moon,
+:root[data-theme="dark"] .theme-toggle .sun {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .moon {
+    display: inline;
+}
+
+/* Music bars: the same equalizer as ICUE-mainsite-vn (shared/contact-sidebar/ContactSidebar.css) */
+.contact-sidebar__music {
+    color: var(--icon-ink);
+}
+
+.contact-sidebar .contact-sidebar__music svg {
+    width: 30px;
+    height: 30px;
+}
+
+.contact-sidebar__music:hover svg {
+    transform: scale(1.1);
+}
+
+.contact-sidebar__music-bar {
+    fill: currentColor;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transform: scaleY(var(--music-rest-scale, 0.5));
+    animation: contactMusicEqualizer 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    animation-play-state: paused;
+}
+
+.contact-sidebar__music-bar:nth-child(1) {
+    --music-rest-scale: 0.45;
+    animation-duration: 1.3s;
+    animation-delay: -0.3s;
+}
+
+.contact-sidebar__music-bar:nth-child(2) {
+    --music-rest-scale: 0.8;
+    animation-duration: 1.1s;
+    animation-delay: -0.7s;
+}
+
+.contact-sidebar__music-bar:nth-child(3) {
+    --music-rest-scale: 0.6;
+    animation-duration: 1.5s;
+    animation-delay: -0.5s;
+}
+
+.contact-sidebar__music-bar:nth-child(4) {
+    --music-rest-scale: 0.35;
+    animation-duration: 1.2s;
+    animation-delay: -0.9s;
+}
+
+.contact-sidebar__music[data-animating='true'] .contact-sidebar__music-bar {
+    animation-play-state: running;
+}
+
+/* Preview the equalizer on hover without changing audio playback. */
+@media (hover: hover) and (pointer: fine) {
+    .contact-sidebar__music:hover .contact-sidebar__music-bar {
+        animation-play-state: running;
+    }
+}
+
+/* Different periods and starting phases keep the bars from marching together. */
+@keyframes contactMusicEqualizer {
+    0%, 100% { transform: scaleY(0.25); }
+    20% { transform: scaleY(0.85); }
+    40% { transform: scaleY(0.4); }
+    60% { transform: scaleY(1); }
+    80% { transform: scaleY(0.55); }
 }
 
 .skill-section {
@@ -188,7 +319,7 @@ h1 {
     padding: 1.5rem;
     border-radius: 1rem;
     background: rgba(255, 255, 255, 0.05);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--card-shadow);
     flex-wrap: wrap; /* fallback for small screens */
     transition: scale 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 }
@@ -196,7 +327,7 @@ h1 {
 /* "scale", because AOS already uses "transform" on the cards */
 .project-card:hover {
     scale: 1.015;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    box-shadow: var(--card-shadow-hover);
 }
 
 /* Hidden until scrolled into view. script.js adds data-aos only when AOS has loaded */
@@ -257,10 +388,9 @@ h1 {
     border-radius: var(--border-radius-small);
 }
 
-/* Slightly darker than --color-link, which is hard to read on the light blue */
 .tech-list p {
     font-size: 0.8rem;
-    color: #1d4ed8;
+    color: var(--chip-text);
 }
 
 .intro-container {
@@ -276,7 +406,9 @@ h1 {
     left: 0;
     width: 100%;
     height: 100%;
-    max-height: 280px;
+    max-height: var(--banner-height);
+    -webkit-mask-image: var(--banner-fade);
+    mask-image: var(--banner-fade);
     overflow: hidden;
     z-index: -1;
 }
@@ -291,6 +423,14 @@ h1 {
     min-height: 100%;
     object-fit: cover;
     border-radius: 0;
+}
+
+/* Darkens the clouds in the dark version, so that white text on them is readable */
+.video-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--banner-shade);
 }
 
 .grid-container {
@@ -324,6 +464,7 @@ h1 {
 
 .youtube-icon {
     transform: translateY(2px);
+    fill: currentColor;
 }
 
 .flag-icon {
@@ -353,13 +494,13 @@ h1 {
     border: 1px solid var(--color-link-transparent);
     border-radius: 5px;
     box-shadow: none;
-    background: #ddd;
+    background: var(--memory-card-back);
     font-size: 20px;
     transform: none;
     transition: transform 1s;
 }
 
-/* A full turn, so the picture does not end up mirrored */
+/* A full turn, so the picture does not end up mirrored. White in both versions: some pictures are dark */
 .memory-card.flipped {
     background: white;
     transform: rotateY(360deg);
@@ -382,6 +523,7 @@ h1 {
     max-height: 90vh;
     border: 0;
     border-radius: 20px;
+    background: var(--dialog-background);
     box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
 }
 
@@ -439,8 +581,12 @@ h1 {
         margin-bottom: 20px;
     }
 
-    .video-banner {
-        max-height: 250px;
+    :root {
+        --banner-height: 250px;
+    }
+
+    :root[data-theme="dark"] {
+        --banner-height: 375px;
     }
 
     .intro-header .intro-description {
@@ -456,6 +602,11 @@ h1 {
     .contact-sidebar .contact-item {
         width: 38px;
         height: 38px;
+    }
+
+    .contact-sidebar .contact-sidebar__music svg {
+        width: 25px;
+        height: 25px;
     }
 
     .skill-section {
@@ -478,8 +629,12 @@ h1 {
         transition-duration: 0.01ms !important;
     }
 
-    /* The icon does not move with the music here, so show that it is playing with color */
-    .music-bars[aria-pressed="true"] svg {
-        fill: var(--color-link);
+    /* The bars stand still here, so show that the music is playing with color */
+    .contact-sidebar__music-bar {
+        animation: none;
+    }
+
+    .contact-sidebar__music[aria-pressed="true"] {
+        color: var(--color-link);
     }
 }
